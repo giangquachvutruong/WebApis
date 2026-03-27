@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="../Database/Database.sqlproj" Id="e1ea06e7-1ecb-4482-b8b2-014eef66d24e">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="WebApis.csproj" />
+</Solution>

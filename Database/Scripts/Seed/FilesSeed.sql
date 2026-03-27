@@ -1,0 +1,32 @@
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Files])
+BEGIN
+    INSERT INTO [dbo].[Files]
+    (
+        FileName,
+        OriginalFileName,
+        FileExtension,
+        ContentType,
+        FileSize,
+        StoragePath,
+        FileUrl,
+        Checksum,
+        IsDeleted,
+        CreatedBy,
+        CreatedDate
+    )
+    VALUES
+    (
+        'sample.pdf',
+        'sample_original.pdf',
+        '.pdf',
+        'application/pdf',
+        102400,
+        '/uploads/sample.pdf',
+        'https://example.com/sample.pdf',
+        'ABC123HASH',
+        0,
+        'system',
+        SYSUTCDATETIME()
+    );
+END
+GO

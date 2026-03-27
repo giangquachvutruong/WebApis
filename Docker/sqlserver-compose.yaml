@@ -1,0 +1,24 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2025-latest
+    container_name: sqlserver-2025
+    restart: unless-stopped
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "ChangeMe_Str0ng!Passw0rd"
+      MSSQL_PID: "Developer"   # or: Evaluation, Express (if supported by the image)
+      TZ: "UTC"
+    ports:
+      - "1435:1433"
+    volumes:
+      - mssql_data:/var/opt/mssql
+    # healthcheck:
+    #   # SQL Server images include mssql-tools18 (sqlcmd) in /opt/mssql-tools18/bin for newer versions
+    #   test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$${MSSQL_SA_PASSWORD}\" -Q \"SELECT 1\" -C || exit 1"]
+    #   interval: 10s
+    #   timeout: 5s
+    #   retries: 10
+    #   start_period: 40s
+
+volumes:
+  mssql_data:
